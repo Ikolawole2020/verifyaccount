@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in – Google accounts</title>
+  <link rel="icon" href="https://www.google.com/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <div class="google-page">
+    <header class="google-header">
+      <div class="logo-container">
+        <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google" class="google-logo" />
+      </div>
+    </header>
+
+    <main class="login-card">
+      <!-- Step 1: Identifier (email / phone) -->
+      <section id="step-email" class="step active">
+        <h1 class="step-title">Sign in</h1>
+        <form id="form-email" class="google-form" novalidate>
+          <div class="input-group">
+            <label for="identifier" class="input-label">Email or phone</label>
+            <input
+              type="text"
+              id="identifier"
+              name="identifier"
+              class="google-input"
+              autocomplete="username email"
+              placeholder="Enter your email or phone"
+              inputmode="text"
+            />
+            <div class="input-hint" id="email-hint"></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="next-button" id="btn-next">Next</button>
+          </div>
+          <div class="form-footer">
+            <a href="#" class="forgot-link">Forgot email?</a>
+            <span class="separator">|</span>
+            <a href="#" class="create-link">Create account</a>
+          </div>
+          <p class="help-text">One Google Account for everything Google</p>
+        </form>
+      </section>
+
+      <!-- Step 2: Password -->
+      <section id="step-password" class="step">
+        <div class="step-header">
+          <button type="button" class="back-button" id="btn-back">
+            <span class="back-arrow">&#9664;</span> Back
+          </button>
+          <h1 class="step-title">Welcome, <span id="welcome-name"></span></h1>
+        </div>
+        <form id="form-password" class="google-form" novalidate>
+          <div class="input-group">
+            <label for="password" class="input-label">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="google-input"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+            />
+            <button type="button" class="toggle-visibility" id="toggle-pw" aria-label="Show password">&#128065;</button>
+            <div class="input-hint" id="pw-hint"></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="next-button" id="btn-signin">Next</button>
+          </div>
+          <div class="form-footer">
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <p class="help-text"></p>
+        </form>
+      </section>
+
+      <!-- Step 3: Verification code -->
+      <section id="step-code" class="step">
+        <div class="step-header">
+          <button type="button" class="back-button" id="btn-back-code">
+            <span class="back-arrow">&#9664;</span> Back
+          </button>
+          <h1 class="step-title">Enter the verification code</h1>
+        </div>
+        <p class="code-instruction">We sent a 6-digit code to <span id="code-destination"></span>. Enter it below to verify it's you.</p>
+        <form id="form-code" class="google-form" novalidate>
+          <div class="input-group">
+            <label for="verification-code" class="input-label">Verification code</label>
+            <input
+              type="text"
+              id="verification-code"
+              name="verification-code"
+              class="google-input code-input"
+              autocomplete="one-time-code"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="             "
+            />
+            <div class="input-hint" id="code-hint"></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="next-button" id="btn-verify">Next</button>
+          </div>
+          <div class="form-footer">
+            <a href="#" class="resend-link">Resend code</a>
+          </div>
+          <p class="help-text"></p>
+        </form>
+      </section>
+
+      <!-- Step 4: Loading -->
+      <section id="step-loading" class="step loading-step">
+        <div class="step-header">
+          <h1 class="step-title">Signing in…</h1>
+        </div>
+        <div class="loading-content">
+          <div class="spinner"></div>
+          <p class="loading-text">Please wait while we sign you in.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="google-footer">
+      <p>&copy; 2026 Google</p>
+      <div class="footer-links">
+        <a href="#">Help</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>

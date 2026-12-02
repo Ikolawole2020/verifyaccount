@@ -1,0 +1,440 @@
+/* ============================
+   Google-style Login Page
+   ============================ */
+
+:root {
+  --google-blue: #1a73e8;
+  --google-blue-hover: #1557b0;
+  --google-blue-active: #174ea6;
+  --google-gray-bg: #f8f9fa;
+  --google-card-bg: #ffffff;
+  --google-text-primary: #202124;
+  --google-text-secondary: #5f6368;
+  --google-text-hint: #9aa0a6;
+  --google-border: #dadce0;
+  --google-focus-ring: rgba(26, 115, 232, 0.4);
+  --google-red: #d93025;
+  --google-red-hover: #b02a20;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--google-gray-bg);
+  font-family: "Product Sans", "Roboto", "Arial", sans-serif;
+  color: var(--google-text-primary);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.google-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+.google-header {
+  padding: 20px 0;
+  text-align: center;
+}
+
+.google-logo {
+  width: 92px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---------- Login Card ---------- */
+.login-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.step {
+  width: 100%;
+  max-width: 450px;
+  background: var(--google-card-bg);
+  border-radius: 1px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+}
+
+.step.active {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.step-title {
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 24px;
+  letter-spacing: 0.25px;
+  color: var(--google-text-primary);
+}
+
+/* Step header (password step with back button) */
+.step-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--google-blue);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.back-button:hover {
+  text-decoration: underline;
+}
+
+.back-arrow {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.step-header .step-title {
+  margin-left: auto;
+  margin-bottom: 0;
+}
+
+/* ---------- Form ---------- */
+.google-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input-label {
+  font-size: 14px;
+  color: var(--google-text-secondary);
+  font-weight: 400;
+}
+
+.google-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--google-text-primary);
+  background-color: var(--google-card-bg);
+  border: 1px solid var(--google-border);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.google-input::placeholder {
+  color: var(--google-text-hint);
+}
+
+.google-input:focus {
+  border-color: var(--google-blue);
+  box-shadow: 0 0 0 2px var(--google-focus-ring);
+}
+
+.google-input:invalid:not(:placeholder-shown) {
+  border-color: var(--google-red);
+}
+
+.input-hint {
+  font-size: 12px;
+  color: var(--google-red);
+  min-height: 16px;
+  margin-top: 2px;
+}
+
+.toggle-visibility {
+  position: absolute;
+  right: 10px;
+  top: 34px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--google-text-secondary);
+  cursor: pointer;
+  padding: 2px;
+  line-height: 1;
+}
+
+.toggle-visibility:hover {
+  color: var(--google-text-primary);
+}
+/* ---------- Buttons ---------- */
+.form-actions {
+  margin-top: 8px;
+}
+
+.next-button {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #fff;
+  background-color: var(--google-blue);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.next-button:hover {
+  background-color: var(--google-blue-hover);
+}
+
+.next-button:active {
+  background-color: var(--google-blue-active);
+}
+
+.next-button:focus-visible {
+  box-shadow: 0 0 0 2px var(--google-focus-ring);
+}
+
+.next-button:disabled {
+  background-color: #afb6bd;
+  cursor: not-allowed;
+}
+
+/* ---------- Footer links ---------- */
+.form-footer {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--google-text-secondary);
+}
+
+.forgot-link,
+.create-link {
+  color: var(--google-blue);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.forgot-link:hover,
+.create-link:hover {
+  text-decoration: underline;
+}
+
+.separator {
+  color: var(--google-text-secondary);
+  user-select: none;
+}
+
+.help-text {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--google-text-secondary);
+  text-align: center;
+}
+
+/* ---------- Site Footer ---------- */
+.google-footer {
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--google-text-secondary);
+  border-top: 1px solid var(--google-border);
+  background: var(--google-card-bg);
+}
+
+.google-footer p {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: var(--google-text-secondary);
+  text-decoration: none;
+  margin: 0 8px;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 0 16px;
+    align-items: stretch;
+  }
+
+  .step {
+    padding: 24px 16px;
+    max-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .step-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .google-input {
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+
+  .next-button {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .form-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .separator {
+    display: none;
+  }
+
+  .google-header {
+    padding: 16px 0;
+  }
+
+  .google-logo {
+    width: 80px;
+  }
+
+  .google-footer {
+    padding: 16px;
+  }
+}
+
+/* ---------- Verification code input ---------- */
+.code-input {
+  letter-spacing: 16px;
+  font-size: 20px;
+  text-align: center;
+  padding: 16px 14px;
+}
+
+.code-input::placeholder {
+  letter-spacing: 0;
+  color: transparent;
+}
+
+/* Safari placeholder fix */
+.code-input::-webkit-input-placeholder {
+  letter-spacing: 0;
+  color: transparent;
+}
+
+.code-instruction {
+  font-size: 14px;
+  color: var(--google-text-secondary);
+  margin-bottom: 16px;
+}
+
+.code-instruction #code-destination {
+  color: var(--google-text-primary);
+  font-weight: 500;
+}
+
+.resend-link {
+  color: var(--google-blue);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.resend-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Loading step ---------- */
+.loading-step .step-title {
+  font-size: 24px;
+  margin-bottom: 40px;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 20px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e8eaed;
+  border-top: 3px solid var(--google-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-text {
+  font-size: 14px;
+  color: var(--google-text-secondary);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Responsive additions ---------- */
+@media (max-width: 480px) {
+  .code-input {
+    letter-spacing: 12px;
+    font-size: 18px;
+    padding: 12px 14px;
+  }
+
+  .loading-content {
+    padding: 24px 16px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 360px) {
+  .step {
+    padding: 20px 12px;
+  }
+
+  .step-title {
+    font-size: 22px;
+  }
+}
